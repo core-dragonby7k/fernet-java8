@@ -5,7 +5,7 @@
    you may not use this file except in compliance with the License.
    You may obtain a copy of the License at
 
-       http://www.apache.org/licenses/LICENSE-2.0
+       https://www.apache.org/licenses/LICENSE-2.0
 
    Unless required by applicable law or agreed to in writing, software
    distributed under the License is distributed on an "AS IS" BASIS,
@@ -17,14 +17,14 @@
   <body>
     <menu name="Overview">
       <item name="Documentation" href="https://github.com/l0s/fernet-java8/blob/master/README.md" />
-      <item name="Javadoc" href="https://javadoc.io/doc/com.macasaet.fernet/fernet-java8/${project.version}" />
+      <item name="Javadoc" href="https://javadoc.io/doc/com.macasaet.fernet/fernet-java8/${this.version}" />
       <item name="Download" href="https://github.com/l0s/fernet-java8/releases" />
       <item name="Source" href="https://github.com/l0s/fernet-java8" />
     </menu>
     <menu ref="reports" />
     <links>
       <item name="Documentation" href="https://github.com/l0s/fernet-java8/blob/master/README.md" />
-      <item name="Javadoc" href="https://javadoc.io/doc/com.macasaet.fernet/fernet-java8/${project.version}" />
+      <item name="Javadoc" href="https://javadoc.io/doc/com.macasaet.fernet/fernet-java8/${this.version}" />
       <item name="Download" href="https://github.com/l0s/fernet-java8/releases" />
       <item name="Source" href="https://github.com/l0s/fernet-java8" />
     </links>
