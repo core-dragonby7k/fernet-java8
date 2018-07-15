@@ -16,12 +16,14 @@
 package com.macasaet.fernet.jaxrs.exception;
 
 import static javax.ws.rs.core.MediaType.TEXT_PLAIN_TYPE;
-import static javax.ws.rs.core.Response.Status.UNAUTHORIZED;
+import static javax.ws.rs.core.Response.Status.FORBIDDEN;
 
+import javax.ws.rs.NotAuthorizedException;
 import javax.ws.rs.core.Response;
 import javax.ws.rs.ext.ExceptionMapper;
 import javax.ws.rs.ext.Provider;
 
+import com.macasaet.fernet.PayloadValidationException;
 import com.macasaet.fernet.TokenValidationException;
 
 /**
@@ -35,7 +37,10 @@ import com.macasaet.fernet.TokenValidationException;
 public class TokenValidationExceptionMapper implements ExceptionMapper<TokenValidationException> {
 
     public Response toResponse(final TokenValidationException exception) {
-        return Response.status(UNAUTHORIZED).entity("Request could not be validated.").type(TEXT_PLAIN_TYPE).build();
+        if (exception instanceof PayloadValidationException) {
+            return Response.status(FORBIDDEN).entity("Request could not be validated.").type(TEXT_PLAIN_TYPE).build();
+        }
+        return new NotAuthorizedException("Bearer error=\"invalid_token\"").getResponse();
     }
 
 }
